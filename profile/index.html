@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โปรไฟล์ - PT Insurance | Pimmy Broker</title>
+  <meta name="description" content="พิมพ์ฟ้า พัฒนธัญญพงษ์ (Pimmy Broker) ตัวแทนประกันภัยมืออาชีพ ใบอนุญาต 6004019991 อำนาจเจริญ ชลบุรี พัทยา">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1a56db;
+      --blue-dark:  #1e3a8a;
+      --blue-light: #dbeafe;
+      --orange:     #f97316;
+      --red:        #ef4444;
+      --green:      #22c55e;
+      --gray-50:    #f8fafc;
+      --gray-100:   #f1f5f9;
+      --gray-200:   #e2e8f0;
+      --gray-400:   #94a3b8;
+      --gray-600:   #475569;
+      --gray-800:   #1e293b;
+      --white:      #ffffff;
+      --line:       #06c755;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+      min-height: 100vh;
+      background: var(--white);
+      padding-bottom: 90px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fu  { opacity:0; animation: fadeUp .5s ease forwards; }
+    .d1  { animation-delay:.08s; }
+    .d2  { animation-delay:.16s; }
+    .d3  { animation-delay:.24s; }
+    .d4  { animation-delay:.32s; }
+    .d5  { animation-delay:.40s; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 16px;
+    }
+    .topbar span { color: #fff; font-weight: 600; }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--white);
+      border-bottom: 2px solid var(--blue);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .back-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--gray-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-box {
+      width: 42px; height: 42px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-box .lt { font-size: 15px; font-weight: 800; color: #fff; line-height: 1; }
+    .logo-box .ls { font-size: 6px;  font-weight: 600; color: rgba(255,255,255,.8); letter-spacing: 2px; margin-top: 2px; }
+
+    .header-text { flex: 1; }
+    .header-text h1 { font-size: 17px; font-weight: 800; color: var(--blue-dark); line-height: 1.1; }
+    .header-text p  { font-size: 12px; color: var(--gray-400); font-weight: 500; margin-top: 2px; }
+
+    /* ── PROFILE HERO ── */
+    .profile-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      padding: 32px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-hero::before {
+      content: '';
+      position: absolute;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      top: -80px; right: -60px;
+    }
+
+    .profile-avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.3);
+      object-fit: cover;
+      margin: 0 auto 16px;
+      display: block;
+      background: rgba(255,255,255,.1);
+    }
+    .profile-avatar-fallback {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; font-weight: 800; color: #fff;
+      margin: 0 auto 16px;
+    }
+
+    .profile-name {
+      font-size: 24px; font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .profile-name-en {
+      font-size: 14px; color: rgba(255,255,255,.7);
+      margin-bottom: 12px;
+    }
+    .profile-lic {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 16px;
+      border-radius: 20px;
+    }
+
+    /* ── SECTION ── */
+    .sec { padding: 24px 20px 8px; }
+    .sec-title {
+      font-size: 17px; font-weight: 700;
+      color: var(--gray-800);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sec-line {
+      width: 36px; height: 3px;
+      background: var(--blue);
+      border-radius: 2px;
+      margin: 6px 0 16px;
+    }
+
+    /* ── INFO CARDS ── */
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .info-ico {
+      width: 40px; height: 40px; min-width: 40px;
+      border-radius: 10px;
+      background: var(--blue-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .info-txt strong { display: block; font-size: 14px; font-weight: 700; color: var(--gray-800); }
+    .info-txt span   { font-size: 12px; color: var(--gray-400); }
+
+    /* ── PHOTO GALLERY ── */
+    .gallery-wrap { padding: 8px 20px 20px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .gallery-grid.single { grid-template-columns: 1fr; }
+
+    .photo-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      background: var(--gray-100);
+    }
+    .photo-card.wide { grid-column: 1 / -1; }
+
+    .photo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-card.wide img { height: 240px; }
+
+    .photo-label {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* ── LICENSE SECTION ── */
+    .license-wrap { padding: 0 20px 20px; }
+    .license-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--blue-light);
+      box-shadow: 0 4px 16px rgba(26,86,219,.1);
+    }
+    .license-card img {
+      width: 100%;
+      display: block;
+    }
+    .license-badge {
+      background: var(--blue);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ── CTA BUTTONS ── */
+    .cta-sec { padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px; font-weight: 700;
+      transition: filter .2s, transform .15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent);
+    }
+    .cta-btn:active { transform: scale(.98); filter: brightness(.95); }
+
+    .btn-call { background: var(--blue); box-shadow: 0 4px 16px rgba(26,86,219,.3); }
+    .btn-line { background: var(--line); box-shadow: 0 4px 16px rgba(6,199,85,.3); }
+
+    .cta-icon { font-size: 24px; flex-shrink: 0; }
+    .cta-info { display: flex; flex-direction: column; gap: 1px; }
+    .cta-label { font-size: 11px; font-weight: 500; opacity: .8; }
+    .cta-val   { font-size: 17px; font-weight: 800; }
+    .cta-arr   { margin-left: auto; font-size: 18px; opacity: .6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    footer a { color: rgba(255,255,255,.5); text-decoration: none; }
+
+    /* ── STICKY BAR ── */
+    .sticky {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 640px;
+      display: flex;
+      z-index: 100;
+      box-shadow: 0 -2px 16px rgba(0,0,0,.12);
+    }
+    .st-btn {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      font-family: 'Sarabun','Noto Sans Thai',sans-serif;
+      font-size: 15px; font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      transition: filter .15s;
+    }
+    .st-btn:active { filter: brightness(.9); }
+    .st-call { background: var(--blue); }
+    .st-line { background: var(--line); }
+
+    @media (max-width: 360px) {
+      .profile-name { font-size: 20px; }
+      .photo-card img { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topbar">ใบอนุญาตนายหน้า เลขที่ <span>6004019991</span> · เปิดทุกวัน ไม่เว้นวันหยุด</div>
+
+  <!-- HEADER -->
+  <header class="header fu d1">
+    <a href="/" class="back-btn">←</a>
+    <div class="logo-box">
+      <div class="lt">PT</div>
+      <div class="ls">INSURE</div>
+    </div>
+    <div class="header-text">
+      <h1>โปรไฟล์ตัวแทน</h1>
+      <p>PT Insurance · Pimmy Broker</p>
+    </div>
+  </header>
+
+  <!-- PROFILE HERO -->
+  <div class="profile-hero fu d2">
+    <img
+      src="../images/profile1.jpg"
+      alt="พิมพ์ฟ้า พัฒนธัญญพงษ์"
+      class="profile-avatar"
+      onerror="this.outerHTML='<div class=\'profile-avatar-fallback\'>พ</div>'"
+    >
+    <div class="profile-name">พิมพ์ฟ้า พัฒนธัญญพงษ์</div>
+    <div class="profile-name-en">Pimmy Broker · Insurance Agent</div>
+    <div class="profile-lic">🛡️ ใบอนุญาต 6004019991</div>
+  </div>
+
+  <!-- INFO -->
+  <div class="sec fu d3">
+    <div class="sec-title">📋 ข้อมูลตัวแทน</div>
+    <div class="sec-line"></div>
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-ico">🏢</div>
+        <div class="info-txt">
+          <strong>PT Insurance</strong>
+          <span>บริษัทนายหน้าประกันภัย · คปภ. รับรอง</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico">📍</div>
+        <div class="info-txt">
+          <strong>หัวตะพาน อำนาจเจริญ</strong>
+          <span>บริการครอบคลุม ชลบุรี · พัทยา · อำนาจเจริญ</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico">🕐</div>
+        <div class="info-txt">
+          <strong>เปิดทุกวัน ไม่เว้นวันหยุด</strong>
+          <span>เจ้าหน้าที่สแตนด์บายตลอด 24 ชม.</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico">🚨</div>
+        <div class="info-txt">
+          <strong>พร้อมเดินทางถึงที่เกิดเหตุใน 30 นาที</strong>
+          <span>ประกันชั้น 1 รู้ใจประกันภัย · บริการฉุกเฉินทันที</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-ico">✉️</div>
+        <div class="info-txt">
+          <strong>jinna6866@gmail.com</strong>
+          <span>ติดต่อผ่านอีเมล</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOREFRONT PHOTOS -->
+  <div class="sec fu d4">
+    <div class="sec-title">🏪 หน้าร้านและสำนักงาน</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="gallery-wrap fu d4">
+    <div class="gallery-grid">
+      <div class="photo-card wide">
+        <img src="../images/หน้าร้าน.jpg" alt="หน้าร้าน PT Insurance" loading="lazy">
+        <div class="photo-label">📍 สำนักงาน PT Insurance</div>
+      </div>
+      <div class="photo-card wide">
+        <img src="../images/หน้สร้าน1.jpg" alt="หน้าร้าน PT Insurance 2" loading="lazy">
+        <div class="photo-label">📍 บรรยากาศหน้าร้าน</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LICENSE -->
+  <div class="sec fu d4">
+    <div class="sec-title">📜 ใบอนุญาตนายหน้า</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="license-wrap fu d4">
+    <div class="license-card">
+      <img src="../images/license.png" alt="ใบอนุญาตนายหน้าประกันวินาศภัย">
+      <div class="license-badge">🛡️ ใบอนุญาตเป็นนายหน้าประกันวินาศภัย · คปภ. รับรอง · เลขที่ 6004019991</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-sec fu d5">
+    <a href="tel:0829542474" class="cta-btn btn-call">
+      <span class="cta-icon">📞</span>
+      <div class="cta-info">
+        <span class="cta-label">โทรสอบถาม / เช็คเบี้ยฟรี</span>
+        <span class="cta-val">082-954-2474</span>
+      </div>
+      <span class="cta-arr">›</span>
+    </a>
+    <a href="https://line.me/ti/p/wYB13chE8d" target="_blank" rel="noopener" class="cta-btn btn-line">
+      <span class="cta-icon">💬</span>
+      <div class="cta-info">
+        <span class="cta-label">สอบถามผ่าน LINE</span>
+        <span class="cta-val">@Pimmy Broker</span>
+      </div>
+      <span class="cta-arr">›</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="font-weight:800;color:#fff;margin-bottom:4px">PT Insurance</div>
+    <div>📍 หัวตะพาน อำนาจเจริญ, ชลบุรี พัทยา</div>
+    <div><a href="mailto:jinna6866@gmail.com">jinna6866@gmail.com</a></div>
+    <div style="margin-top:10px;font-size:11px;opacity:.4">© 2026 PT Insurance · ใบอนุญาต 6004019991</div>
+  </footer>
+
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky">
+  <a href="tel:0829542474" class="st-btn st-call">📞 โทรเลย</a>
+  <a href="https://line.me/ti/p/wYB13chE8d" target="_blank" rel="noopener" class="st-btn st-line">💬 LINE สอบถาม</a>
+</div>
+
+</body>
+</html>
